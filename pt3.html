@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SUPERMOM Magazine</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= RESET ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#dce8f5;
+    font-family:'Inter', sans-serif;
+    padding:40px;
+    color:#222;
+}
+
+/* ================= MAGAZINE CONTAINER ================= */
+
+.magazine-page{
+    max-width:1600px;
+    margin:auto;
+    background:white;
+    padding:40px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.12);
+}
+
+/* ================= HEADER ================= */
+
+.magazine-header{
+    text-align:center;
+    margin-bottom:40px;
+    border-bottom:1px solid #ddd;
+    padding-bottom:25px;
+}
+
+.issue{
+    letter-spacing:4px;
+    font-size:0.75rem;
+    margin-bottom:10px;
+    color:#888;
+}
+
+.magazine-header h1{
+    font-family:'Playfair Display', serif;
+    font-size:6rem;
+    line-height:1;
+    letter-spacing:2px;
+    margin-bottom:10px;
+}
+
+.tagline{
+    font-size:1rem;
+    color:#666;
+    letter-spacing:1px;
+}
+
+/* ================= MAGAZINE LAYOUT ================= */
+
+.newspaper{
+    display:grid;
+    grid-template-columns:1fr 1.2fr 1fr;
+    gap:35px;
+    align-items:start;
+}
+
+/* ================= ARTICLES ================= */
+
+.article{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.mini-label{
+    font-size:0.72rem;
+    letter-spacing:3px;
+    color:#777;
+    border-bottom:1px solid #ddd;
+    padding-bottom:8px;
+}
+
+.article h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:2.7rem;
+    line-height:0.95;
+    font-weight:700;
+}
+
+.article p{
+    font-size:0.95rem;
+    line-height:2;
+    text-align:justify;
+    color:#444;
+}
+
+/* ================= CENTER IMAGE ================= */
+
+.main-image-wrapper{
+    position:relative;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+/* KEEP IMAGE FITTING NATURALLY */
+.main-image-wrapper img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    min-height:1000px;
+}
+
+/* FILM / QUALITY OVERLAY */
+
+.photo-overlay{
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(
+        to top,
+        rgba(0,0,0,0.65),
+        rgba(0,0,0,0.15),
+        rgba(255,255,255,0.03)
+    );
+
+    mix-blend-mode:multiply;
+}
+
+/* FILM GRAIN EFFECT */
+
+.main-image-wrapper::after{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background-image:url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+
+    opacity:0.18;
+    pointer-events:none;
+}
+
+/* OVERLAY TEXT */
+
+.headline-overlay{
+    position:absolute;
+    bottom:40px;
+    left:35px;
+    right:35px;
+    color:white;
+    z-index:5;
+}
+
+.exclusive{
+    letter-spacing:4px;
+    font-size:0.7rem;
+    margin-bottom:12px;
+}
+
+.headline-overlay h2{
+    font-family:'Playfair Display', serif;
+    font-size:3.3rem;
+    line-height:1;
+    margin-bottom:15px;
+}
+
+.headline-overlay p{
+    font-size:0.9rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+/* ================= FILM STRIP ================= */
+
+.film-strip{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.film-strip img{
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    display:block;
+}
+
+/* ================= SMALL PHOTO ================= */
+
+.small-photo{
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    margin-top:10px;
+    display:block;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:1100px){
+
+    .newspaper{
+        grid-template-columns:1fr;
+    }
+
+    .magazine-header h1{
+        font-size:4rem;
+    }
+
+    .main-image-wrapper img{
+        min-height:700px;
+    }
+
+}
+
+@media(max-width:700px){
+
+    body{
+        padding:15px;
+    }
+
+    .magazine-page{
+        padding:20px;
+    }
+
+    .magazine-header h1{
+        font-size:3rem;
+    }
+
+    .headline-overlay h2{
+        font-size:2.3rem;
+    }
+
+    .article h2{
+        font-size:2rem;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="magazine-page">
+
+    <!-- HEADER -->
+
+    <div class="magazine-header">
+
+        <p class="issue">SPECIAL MOTHER'S DAY EDITION</p>
+
+        <h1>SUPERMOM</h1>
+
+        <p class="tagline">
+            the woman behind every strength, every sacrifice, every beautiful memory
+        </p>
+
+    </div>
+
+    <!-- MAGAZINE -->
+
+    <div class="newspaper">
+
+        <!-- LEFT ARTICLE -->
+
+        <div class="article">
+
+            <div class="mini-label">FEATURE STORY</div>
+
+            <h2>YOU MAKE OUR LIFE BEAUTIFUL</h2>
+
+            <p>
+                Mommy,
+            </p>
+
+            <p>
+                This Mother’s Day feels different from all the others, because this past year has been one of the hardest our family has ever faced. Hearing you cry and break down because of the problems we’ve been carrying truly broke my heart too. I never imagined seeing someone as strong as you feel so tired and hurt. It was my first real heartbreak realizing that even the strongest people need comfort too.
+            </p>
+
+            <p>
+                Life really isn’t always happy, and bad days come when we least expect them. But even through all of that, you still continue to fight for us every single day. Mommy, I’m sorry if I’ve become a burden sometimes. I’m sorry for the moments when I let my emotions control me and say things I don’t truly mean. Please know that despite my mistakes, I never want to hurt you.
+            </p>
+
+            <p>
+                You are one of the strongest people I know, Mommy. Honestly, no one could ever replace you. I admire your kindness, your courage, your patience, and the way you continue to care for everyone even when things are difficult. You inspire me so much, and as I grow older, I hope I can become even a little like you and carry the same kindness and strength that you have.
+            </p>
+
+            <div class="film-strip">
+
+                <!-- DO NOT CHANGE NAMES -->
+                <img src="photo21.jfif">
+                <img src="photo22.jfif">
+                <img src="photo23.jfif">
+
+            </div>
+
+        </div>
+
+        <!-- CENTER IMAGE -->
+
+        <div class="main-photo">
+
+            <div class="main-image-wrapper">
+
+                <!-- DO NOT CHANGE NAME -->
+                <img src="photo20.jfif">
+
+                <div class="photo-overlay"></div>
+
+                <div class="headline-overlay">
+
+                    <p class="exclusive">EXCLUSIVE</p>
+
+                    <h2>
+                        A Mother's Love <br>
+                        Never Gives Up
+                    </h2>
+
+                    <p>
+                        strength • sacrifice • unconditional love
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT ARTICLE -->
+
+        <div class="article">
+
+            <div class="mini-label">EDITOR'S PICK</div>
+
+            <h2>BEST MOMMY EVER</h2>
+
+            <p>
+               Mommy, lalaban lang tayo, okay? We’ll find our way back again someday. I know things are hard right now, but I also know that you are brave enough to get through this. Please don’t give up.
+            </p>
+
+            <p>
+                And Mommy, babawi ako sa’yo. Pangako ko ’yan. One day, I’ll make sure all your sacrifices, pain, and hard work will be worth it. I want to give you the life and happiness you truly deserve, because after everything you’ve done for me and for our family, you deserve the world.
+            </p>
+
+            <p>
+                Thank you for everything you do, even the things nobody notices. Thank you for loving us despite all the struggles. I may not always say it enough, but I love you so, so much. You are truly the best mommy in the world, and I will always be proud to be your child.
+            </p>
+
+            <p>
+                Happy Mother’s Day, Mommy. Keep fighting, okay? I’ll always be here beside you.
+            </p>
+
+            <p>
+                I love you endlessly.
+            </p>
+
+            <!-- DO NOT CHANGE NAME -->
+            <img class="small-photo" src="photo24.jfif">
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

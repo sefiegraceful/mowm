@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mommy Magazine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#c8d9f0;
+    overflow-x:hidden;
+    font-family:'Poppins', sans-serif;
+    color:#222;
+}
+
+/* ================= NAVIGATION ================= */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:999;
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    padding:20px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    letter-spacing:3px;
+    font-size:0.8rem;
+    transition:0.3s;
+}
+
+nav a:hover{
+    opacity:0.6;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.6)),
+    url("cover.jfif");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.magazine{
+    width:380px;
+    height:520px;
+    background:white;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,0.3);
+    animation:float 5s ease-in-out infinite;
+}
+
+.magazine img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+}
+
+.title{
+    position:absolute;
+    bottom:60px;
+    width:100%;
+    text-align:center;
+    color:white;
+}
+
+.title h1{
+    font-family:'Cormorant Garamond', serif;
+    font-size:4.5rem;
+    letter-spacing:6px;
+    font-weight:300;
+}
+
+.title p{
+    margin-top:10px;
+    font-size:0.8rem;
+    letter-spacing:4px;
+}
+
+/* ================= SECTION ================= */
+
+.section{
+    min-height:100vh;
+    padding:120px 8%;
+}
+
+#page2{
+    background:#e8f0fa;
+}
+
+#page3{
+    background:#d9e8fa;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:4rem;
+    font-weight:300;
+    letter-spacing:4px;
+}
+
+.section-title p{
+    margin-top:10px;
+    letter-spacing:3px;
+    font-size:0.8rem;
+}
+
+/* ================= MEMORY GRID ================= */
+
+.grid{
+    columns:3 250px;
+    column-gap:25px;
+}
+
+.card{
+    break-inside:avoid;
+    margin-bottom:25px;
+    background:white;
+    padding:14px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    margin-bottom:12px;
+}
+
+.card h3{
+    font-family:'Cormorant Garamond', serif;
+    font-size:2rem;
+    margin-bottom:10px;
+    font-weight:400;
+}
+
+.card p{
+    font-size:0.9rem;
+    line-height:1.8;
+    color:#555;
+}
+
+/* ================= PORTAL PAGE ================= */
+
+.portal-section{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.portal-box{
+    width:430px;
+    height:580px;
+    background:white;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,0.15);
+}
+
+.portal-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.5s;
+}
+
+.portal-box:hover img{
+    transform:scale(1.05);
+}
+
+.portal-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    align-items:center;
+    text-align:center;
+
+    padding:50px;
+    color:white;
+}
+
+.portal-overlay h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:4rem;
+    font-weight:300;
+    margin-bottom:10px;
+}
+
+.portal-overlay p{
+    line-height:1.8;
+    letter-spacing:2px;
+    margin-bottom:25px;
+}
+
+.portal-overlay button{
+    padding:14px 35px;
+    border:none;
+    background:white;
+    color:black;
+    letter-spacing:3px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.portal-overlay button:hover{
+    transform:scale(1.05);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    text-align:center;
+    padding:70px 20px;
+    background:#111;
+    color:white;
+}
+
+footer h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:3rem;
+    font-weight:300;
+    margin-bottom:10px;
+}
+
+footer p{
+    letter-spacing:3px;
+    font-size:0.8rem;
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+    nav{
+        gap:20px;
+    }
+
+    .title h1{
+        font-size:3rem;
+    }
+
+    .section-title h2{
+        font-size:2.7rem;
+    }
+
+    .portal-box{
+        width:90%;
+        height:520px;
+    }
+
+    .portal-overlay h2{
+        font-size:3rem;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAV ================= -->
+
+<nav>
+
+    <a href="#home">HOME</a>
+    <a href="#page2">MEMORIES</a>
+    <a href="#page3">LETTER</a>
+
+</nav>
+
+<!-- ================= PAGE 1 ================= -->
+
+<section class="hero" id="home">
+
+    <div class="magazine">
+
+        <!-- CHANGE COVER PHOTO -->
+        <img src="cover.jfif">
+
+        <div class="overlay"></div>
+
+        <div class="title">
+
+            <h1>MOMMY</h1>
+
+            <p>HAPPY MOTHER'S DAY MOMSTER!</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+
+<section class="section" id="page2">
+
+    <div class="section-title">
+
+        <h2>Mommy Marj <3</h2>
+
+        <p>I love you 3000 mamii</p>
+
+    </div>
+
+    <div class="grid">
+
+        <!-- CHANGE ALL PHOTOS -->
+
+        <div class="card">
+            <img src="PIC1.jpg">
+            <h3>Home</h3>
+            <p>
+                 No matter where life takes me,
+        home will always be wherever you are.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="photo2.jfif">
+            <h3>Golden Days</h3>
+            <p>
+   My childhood felt magical because
+        it was filled with your love.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="photo3.jfif">
+            <h3>Love</h3>
+            <p>
+                   Thank you for every sacrifice
+        you made quietly just to see me happy.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="photo4.jfif">
+            <h3>Always</h3>
+            <p>
+                Through every hard day,
+        your love stayed constant.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="photo5.jfif">
+            <h3>Forever</h3>
+            <p>
+                 A mother’s love never fades —
+        it stays forever in the heart.
+            </p>
+        </div>
+
+        <div class="card">
+            <img src="photo6.jfif">
+            <h3>Nostalgia</h3>
+            <p>
+                You are my comfort,
+        my strength, and my safest place.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= PAGE 3 ================= -->
+
+<section class="section portal-section" id="page3">
+
+    <div class="portal-box">
+
+        <!-- CHANGE THIS PHOTO -->
+        <img src="portal.jfif">
+
+        <div class="portal-overlay">
+
+            <h2>For Mommy</h2>
+
+            <p>
+                a little scrapbook of love,
+                memories, and gratitude
+            </p>
+
+            <!-- GOES TO PT3.HTML -->
+            <button onclick="window.location.href='pt3.html'">
+
+                OPEN LETTER
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <h2>Happy Mother's Day</h2>
+
+    <p>Love love love youu!</p>
+
+</footer>
+
+</body>
+</html>
